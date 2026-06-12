@@ -15,9 +15,6 @@ Automated reporting agent that transforms raw Power BI exports into a formatted 
 
 Replaces 1-2 hours of manual weekly reporting. Zero human touch after setup. Report lands in inboxes before the work day starts.
 
-## Preview
-![Report Email](email_preview.png)
-
 ## Stack
 
 Python · Anthropic API · Gmail API · pandas · Windows Task Scheduler
