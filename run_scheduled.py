@@ -18,9 +18,14 @@ def get_last_week():
     return last_monday.isocalendar()[1]
 
 if __name__ == "__main__":
-    week = get_last_week()
-    filepath = get_latest_excel(FOLDER)
-    print(f"Running report for week {week}...")
-    print(f"Using file: {os.path.basename(filepath)}")
-    html, narrative = run_report(filepath, week)
-    send_report_email(html, week, RECIPIENTS)
+    try:
+        week = get_last_week()
+        filepath = get_latest_excel(FOLDER)
+        print(f"Running report for week {week}...")
+        print(f"Using file: {os.path.basename(filepath)}")
+        html, narrative = run_report(filepath, week)
+        send_report_email(html, week, RECIPIENTS)
+        print("[✓ Done]")
+    except Exception as e:
+        print(f"[ERROR] {e}")
+        raise
